@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { cx } from '../cx'
-import { AddressFields, Checkbox, Form, Link, Price, SubmitButton, TextField, addressDraft, navigate, useAccount, useOrders, useStorefront, type AccountPage, type AddressField, type FieldProblem, type SavedAddress } from '@dripfunnel/storefront-core/theme'
+import { AddressFields, Checkbox, Form, Link, Price, SubmitButton, TextField, addressDraft, navigate, useAccount, useLoadOnScroll, useOrders, useStorefront, type AccountPage, type AddressField, type FieldProblem, type OrdersPage, type SavedAddress } from '@shopevy/storefront-core/theme'
 import { Notice } from '../Notice'
 import { OrderPill } from '../OrderPill'
 import { Retry } from './Retry'
@@ -26,7 +26,21 @@ export const AccountView = ({ section }: { section: Section }) => {
   if (page.status === 'loading' || page.status === 'signedOut') {
     return (
       <section className={shop.page} aria-busy="true">
-        <h1 className={shop.title}>{t('pages.account.title')}</h1>
+        <div className={styles.hello}>
+          <h1 className={styles.title}>{t('pages.account.title')}</h1>
+        </div>
+        <div className={styles.account}>
+          <div className={styles.nav}>
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className={shop.skeletonShort} />
+            ))}
+          </div>
+          <div className={styles.card}>
+            <span className={shop.skeletonTitle} />
+            <span className={shop.skeletonText} />
+            <span className={shop.skeletonText} />
+          </div>
+        </div>
       </section>
     )
   }
@@ -86,7 +100,36 @@ const Card = ({ title, children }: { title: string; children: ReactNode }) => (
   </div>
 )
 
-/** D1's Orders: a row per order, newest first, each opening its page; Load more brings the next 20. */
+/** Infinite scroll: the next 20 orders load as the end of the list nears the screen; a page that didn't load offers a retry. */
+const MoreOrders = ({ page }: { page: OrdersPage }) => {
+  const { t } = useStorefront()
+  const end = useLoadOnScroll({ fetchMore: page.loadMore, hasMore: page.more, loadingMore: page.loadingMore, moreFailed: page.loadMoreFailed })
+  return (
+    <div ref={end} className={shop.more}>
+      <p className={shop.srOnly} role="status">
+        {t('shop.orders.showing', { count: page.orders.length })}
+      </p>
+      {page.loadingMore ? (
+        <p className={shop.loadingMore} role="status">
+          <span className={shop.loadingSpinner} aria-hidden="true" />
+          {t('shop.orders.loadingMore')}
+        </p>
+      ) : null}
+      {page.loadMoreFailed ? (
+        <>
+          <p className={styles.alert} role="alert">
+            {t('shop.orders.loadMoreFailed')}
+          </p>
+          <button type="button" className={shop.secondary} onClick={() => void page.loadMore()}>
+            {t('shop.listing.retry')}
+          </button>
+        </>
+      ) : null}
+    </div>
+  )
+}
+
+/** D1's Orders: a row per order, newest first, each opening its page; the next 20 load as the end of the list nears the screen. */
 const Orders = () => {
   const { t, locale } = useStorefront()
   const page = useOrders()
@@ -97,9 +140,17 @@ const Orders = () => {
   if (page.status === 'loading' || page.status === 'signedOut') {
     return (
       <Card title={t('shop.orders.title')}>
-        <p className={styles.note} aria-busy="true">
-          {t('shop.orders.loading')}
-        </p>
+        <div aria-busy="true">
+          <p className={shop.srOnly}>{t('shop.orders.loading')}</p>
+          <ul className={styles.orders}>
+            {[0, 1, 2].map((i) => (
+              <li key={i} className={styles.orderRow}>
+                <span className={shop.skeletonShort} />
+                <span className={shop.skeletonShort} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </Card>
     )
   }
@@ -137,16 +188,7 @@ const Orders = () => {
           </li>
         ))}
       </ul>
-      {page.loadMoreFailed ? (
-        <p className={styles.alert} role="alert">
-          {t('shop.orders.loadMoreFailed')}
-        </p>
-      ) : null}
-      {page.more ? (
-        <button type="button" className={shop.secondary} disabled={page.loadingMore} aria-busy={page.loadingMore} onClick={() => void page.loadMore()}>
-          {t('shop.orders.loadMore')}
-        </button>
-      ) : null}
+      <MoreOrders page={page} />
     </Card>
   )
 }

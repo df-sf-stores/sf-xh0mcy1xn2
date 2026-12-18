@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { navigate, SearchField } from '@dripfunnel/storefront-core/theme'
+import { navigate, SearchField } from '@shopevy/storefront-core/theme'
 import styles from '../../styles/layout.module.css'
 
 // The theme rules allow no URL encoding, so the characters that would break the query are dropped instead.

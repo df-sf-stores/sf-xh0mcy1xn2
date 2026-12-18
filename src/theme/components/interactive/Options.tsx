@@ -1,6 +1,6 @@
 'use client'
 
-import { useStorefront, type ProductPage } from '@dripfunnel/storefront-core/theme'
+import { useStorefront, type ProductPage } from '@shopevy/storefront-core/theme'
 import styles from '../../styles/product.module.css'
 
 /** Each option's values as buttons; a value sold out with the other choices looks unavailable but can still be chosen. */

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Checkbox, PriceRange, Select, useLoadOnScroll, useStorefront, type Listing, type SortKey } from '@dripfunnel/storefront-core/theme'
+import { Checkbox, PriceRange, Select, useLoadOnScroll, useStorefront, type Listing, type SortKey } from '@shopevy/storefront-core/theme'
 import styles from '../../styles/shop.module.css'
 
 /** The filter values and the price range, a sidebar on wide screens and a panel the Filters button opens on narrow ones. */
@@ -88,7 +88,7 @@ export const MoreOnScroll = ({ listing }: { listing: Listing }) => {
   return (
     <div ref={end} className={styles.more}>
       {listing.loadingMore ? (
-        <p className={styles.muted} role="status">
+        <p className={styles.srOnly} role="status">
           {t('shop.listing.loadingMore')}
         </p>
       ) : null}

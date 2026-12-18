@@ -1,5 +1,5 @@
 import { cx } from './cx'
-import { Link, type OrderTracking } from '@dripfunnel/storefront-core/theme'
+import { Link, type OrderTracking } from '@shopevy/storefront-core/theme'
 import shop from '../styles/shop.module.css'
 import styles from '../styles/order.module.css'
 

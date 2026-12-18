@@ -225,6 +225,7 @@
     "payAgain": "Try paying again",
     "downloads": "Your downloads",
     "download": "Download {name}",
+    "invoice": "Download GST/VAT invoice {number}",
     "downloadLeft": "{count, plural, one {# download left} other {# downloads left}}, until {date}.",
     "keys": "Your licence keys",
     "giftOn": "We email the gift card to {name} on {date}, and send you a copy.",
@@ -238,7 +239,9 @@
     "emptyLead": "When you place an order, it shows here.",
     "items": "{count, plural, one {# item} other {# items}}",
     "loadMore": "Load more",
-    "loadMoreFailed": "We couldn't load more orders. Try again."
+    "loadMoreFailed": "We couldn't load more orders. Try again.",
+    "loadingMore": "Loading more orders…",
+    "showing": "{count, plural, one {Showing # order} other {Showing # orders}}"
   },
   "account": {
     "preview": "Signing in works on the live shop. On this preview you check out as a guest.",
@@ -256,6 +259,8 @@
     "code": "6-digit code",
     "codeRule": "Enter the 6 digits we sent.",
     "another": "Use another email or number",
+    "anotherEmail": "Use another email",
+    "anotherNumber": "Use another number",
     "create": "Create account",
     "saveAndSignIn": "Save and sign in",
     "resetLead": "Enter your email and we'll send a code to set a new password.",

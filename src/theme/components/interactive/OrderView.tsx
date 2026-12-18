@@ -1,6 +1,6 @@
 'use client'
 
-import { Link, OrderSummary, PaymentElement, useOrder, useStorefront } from '@dripfunnel/storefront-core/theme'
+import { Link, OrderSummary, PaymentElement, useOrder, useStorefront } from '@shopevy/storefront-core/theme'
 import { DeliveryTracking } from '../DeliveryTracking'
 import { Notice } from '../Notice'
 import { OrderPill } from '../OrderPill'
@@ -20,7 +20,26 @@ export const OrderView = ({ inAccount = false }: { inAccount?: boolean }) => {
   if (page.status === 'loading') {
     return (
       <section className={shop.page} aria-busy="true">
-        <h1 className={shop.title}>{t('shop.order.loading')}</h1>
+        <h1 className={shop.srOnly}>{t('shop.order.loading')}</h1>
+        <div className={styles.order}>
+          <div className={styles.main}>
+            <div className={styles.head}>
+              <span className={shop.skeletonTitle} />
+              <span className={shop.skeletonShort} />
+            </div>
+            <div className={styles.card}>
+              <span className={shop.skeletonText} />
+              <span className={shop.skeletonText} />
+              <span className={shop.skeletonShort} />
+            </div>
+          </div>
+          <aside className={styles.side}>
+            {[0, 1, 2].map((i) => (
+              <span key={i} className={shop.skeletonText} />
+            ))}
+            <span className={shop.skeletonShort} />
+          </aside>
+        </div>
       </section>
     )
   }
@@ -143,6 +162,11 @@ export const OrderView = ({ inAccount = false }: { inAccount?: boolean }) => {
             </dl>
           </div>
           <div className={styles.actions}>
+            {order.invoice ? (
+              <Link href={order.invoice.url} className={shop.secondary}>
+                {t('shop.order.invoice', { number: order.invoice.number })}
+              </Link>
+            ) : null}
             <Link href="/" className={shop.secondary}>
               {t('shop.order.keepShopping')}
             </Link>

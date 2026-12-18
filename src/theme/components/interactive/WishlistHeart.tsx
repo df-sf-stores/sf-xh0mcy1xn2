@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { cx } from '../cx'
-import { useStorefront, useWishlist } from '@dripfunnel/storefront-core/theme'
+import { useStorefront, useWishlist } from '@shopevy/storefront-core/theme'
 import shop from '../../styles/shop.module.css'
 import styles from '../../styles/product.module.css'
 

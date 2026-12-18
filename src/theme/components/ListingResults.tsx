@@ -1,4 +1,4 @@
-import { Link, useStorefront, type Listing } from '@dripfunnel/storefront-core/theme'
+import { Link, useStorefront, type Listing } from '@shopevy/storefront-core/theme'
 import { FilterPanel, ListingBar, MoreOnScroll } from './interactive/Filters'
 import { Retry } from './interactive/Retry'
 import { Notice } from './Notice'
@@ -33,7 +33,7 @@ export const ListingResults = ({ listing }: { listing: Listing }) => {
             </Notice>
           )
         ) : null}
-        {listing.status === 'ready' ? <ProductGrid products={listing.items} /> : null}
+        {listing.status === 'ready' ? <ProductGrid products={listing.items} placeholders={listing.loadingMore ? 4 : 0} /> : null}
         <MoreOnScroll listing={listing} />
       </div>
     </div>

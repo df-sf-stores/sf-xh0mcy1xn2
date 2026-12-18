@@ -1,7 +1,7 @@
 'use client'
 
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { useReducedMotion, useScrollProgress } from '@dripfunnel/storefront-core/theme'
+import { useReducedMotion, useScrollProgress } from '@shopevy/storefront-core/theme'
 import { Rich, type Block, type Section } from '../policyText'
 import { cx } from '../cx'
 import styles from '../../styles/policy.module.css'

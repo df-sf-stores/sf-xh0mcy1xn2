@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { cx } from '../cx'
-import { CodeField, EditAnswers, Image, LineAnswers, Link, OrderSummary, Price, useCart, useStorefront, type CartLine } from '@dripfunnel/storefront-core/theme'
+import { CodeField, EditAnswers, Image, LineAnswers, Link, OrderSummary, Price, useCart, useStorefront, type CartLine } from '@shopevy/storefront-core/theme'
 import { Notice } from '../Notice'
 import { Retry } from './Retry'
 import shop from '../../styles/shop.module.css'
@@ -47,7 +47,27 @@ export const CartView = () => {
     return (
       <section className={shop.page} aria-busy="true">
         <h1 className={shop.title}>{t('shop.cart.title')}</h1>
-        <p className={shop.lead}>{t('shop.cart.loading')}</p>
+        <p className={shop.srOnly}>{t('shop.cart.loading')}</p>
+        <div className={styles.cart}>
+          <ul className={styles.lines}>
+            {[0, 1].map((i) => (
+              <li key={i} className={styles.line}>
+                <span className={shop.skeletonPhoto} />
+                <div className={styles.info}>
+                  <span className={shop.skeletonText} />
+                  <span className={shop.skeletonShort} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <aside className={styles.side}>
+            <h2 className={styles.sideTitle}>{t('shop.cart.summary')}</h2>
+            <span className={shop.skeletonText} />
+            <span className={shop.skeletonText} />
+            <span className={shop.skeletonShort} />
+            <span className={shop.skeletonButton} />
+          </aside>
+        </div>
       </section>
     )
   }
@@ -84,7 +104,7 @@ export const CartView = () => {
       <div className={styles.cart}>
         <ul className={styles.lines}>
           {cart.lines.map((line) => (
-            <li key={line.versionId} className={cx(styles.line, line.pending && styles.pending)}>
+            <li key={line.lineId ?? line.versionId} className={cx(styles.line, line.pending && styles.pending)}>
               {line.photo ? <Image image={line.photo} alt={line.name} ratio={0.8} sizes="88px" className={styles.photo} /> : <span className={styles.noPhoto} />}
               <div className={styles.info}>
                 <div className={styles.top}>
@@ -104,17 +124,17 @@ export const CartView = () => {
                 {problemWords(line) ? <p className={styles.problem}>{problemWords(line)}</p> : null}
                 <div className={styles.actions}>
                   <div className={styles.stepper} role="group" aria-label={t('shop.cart.quantity', { name: line.name })}>
-                    <button type="button" className={styles.step} aria-label={t('shop.cart.less')} disabled={line.quantity <= 1} onClick={() => void page.setQuantity(line.versionId, line.quantity - 1)}>
+                    <button type="button" className={styles.step} aria-label={t('shop.cart.less')} disabled={line.quantity <= 1} onClick={() => void page.setQuantity(line.versionId, line.quantity - 1, line.lineId)}>
                       <Minus />
                     </button>
                     <span className={styles.quantity} aria-live="polite">
                       {line.quantity}
                     </span>
-                    <button type="button" className={styles.step} aria-label={t('shop.cart.more')} onClick={() => void page.setQuantity(line.versionId, line.quantity + 1)}>
+                    <button type="button" className={styles.step} aria-label={t('shop.cart.more')} onClick={() => void page.setQuantity(line.versionId, line.quantity + 1, line.lineId)}>
                       <Plus />
                     </button>
                   </div>
-                  <button type="button" className={styles.remove} onClick={() => void page.remove(line.versionId)}>
+                  <button type="button" className={styles.remove} onClick={() => void page.remove(line.versionId, line.lineId)}>
                     {t('shop.cart.remove')}
                   </button>
                 </div>

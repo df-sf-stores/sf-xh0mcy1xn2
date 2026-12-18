@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from '@dripfunnel/storefront-core/theme'
+import { Link } from '@shopevy/storefront-core/theme'
 
 /**
  * The text format of content/{language}/policies.json bodies. Blocks are split by a blank line:

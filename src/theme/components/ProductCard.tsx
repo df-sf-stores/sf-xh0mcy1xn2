@@ -1,4 +1,4 @@
-import { Image, Link, Price, useStorefront, type ProductCard as Card } from '@dripfunnel/storefront-core/theme'
+import { Image, Link, Price, useStorefront, type ProductCard as Card } from '@shopevy/storefront-core/theme'
 import { WishlistHeart } from './interactive/WishlistHeart'
 import styles from '../styles/shop.module.css'
 

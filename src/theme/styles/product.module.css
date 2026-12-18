@@ -100,8 +100,7 @@
   text-transform: uppercase;
 }
 
-.title,
-.loadingTitle {
+.title {
   margin: 0;
   font-family: var(--heading-font);
   font-size: clamp(30px, 6vw, 34px);
@@ -110,11 +109,6 @@
   line-height: 1;
   overflow-wrap: anywhere;
   text-transform: var(--heading-case);
-}
-
-.loadingTitle {
-  color: var(--muted);
-  font-size: 20px;
 }
 
 .price {

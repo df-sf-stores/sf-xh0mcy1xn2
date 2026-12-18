@@ -1,4 +1,4 @@
-import { Link, useLocation, useStorefront } from '@dripfunnel/storefront-core/theme'
+import { Link, useLocation, useStorefront } from '@shopevy/storefront-core/theme'
 import { Layout } from '../components/Layout'
 import { PolicyBody } from '../components/interactive/PolicyBody'
 import { parsePolicy } from '../components/policyText'
