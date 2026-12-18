@@ -34,11 +34,17 @@ export const ProductCard = ({ product }: { product: Card }) => {
   )
 }
 
-export const ProductGrid = ({ products, wide = false }: { products: readonly Card[]; wide?: boolean }) => (
-  <ul className={wide ? styles.gridWide : styles.grid}>
+export const ProductGrid = ({ products, wide = false, placeholders = 0 }: { products: readonly Card[]; wide?: boolean; placeholders?: number }) => (
+  <ul className={wide ? styles.gridWide : styles.grid} aria-busy={placeholders > 0 || undefined}>
     {products.map((p) => (
       <li key={p.id} className={styles.cell}>
         <ProductCard product={p} />
+      </li>
+    ))}
+    {[...Array(placeholders).keys()].map((i) => (
+      <li key={i} className={styles.cell} aria-hidden="true">
+        <div className={styles.skeletonPicture} />
+        <div className={styles.skeletonLine} />
       </li>
     ))}
   </ul>
